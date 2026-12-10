@@ -1,0 +1,94 @@
+.duel-heading { padding-block: 3rem 2.5rem; }
+.duel-heading .back-link { margin-bottom: 1.5rem; }
+.duel-workspace { display: grid; grid-template-columns: minmax(288px, 1fr) minmax(240px, 300px); gap: 2.5rem; align-items: start; }
+.duel-board-heading { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem; font-size: 0.9rem; }
+.duel-legend, .duel-legend span { display: flex; align-items: center; gap: 0.5rem; }
+.duel-legend { gap: 1rem; }
+.blue-mark, .red-mark { display: inline-block; width: 12px; height: 12px; }
+.blue-mark { background: var(--blue); border-radius: 50%; }
+.red-mark { background: #b33541; }
+/* Half a cell of horizontal space accommodates staggered rows at every size. */
+.duel-grid { --hex-shape: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); padding: 3px; border: 1px solid transparent; }
+.duel-grid [role="row"] { display: grid; grid-template-columns: repeat(var(--columns, 12), minmax(0, 1fr)); width: var(--row-width, 96%); pointer-events: none; }
+.duel-grid [role="row"] + [role="row"] { margin-top: var(--row-overlap, -2.309401%); }
+.duel-grid [role="row"]:nth-child(even) { margin-left: var(--row-offset, 4%); }
+.duel-grid [role="gridcell"] { aspect-ratio: 0.8660254; min-width: 0; background: #969ba5; clip-path: var(--hex-shape); pointer-events: auto; }
+.duel-grid [role="gridcell"]:focus-within { background: var(--ink); }
+.duel-grid [role="gridcell"]:has([data-owner="blocked"]:focus-visible) { background: white; }
+.duel-cell { display: grid; place-items: center; position: relative; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: #fff; cursor: pointer; touch-action: manipulation; clip-path: var(--hex-shape); transform: scale(0.94); }
+.duel-cell::after { aspect-ratio: 1; content: ''; width: 38%; }
+.duel-cell[data-owner="blue"]::after { background: var(--blue); border-radius: 50%; }
+.duel-cell[data-owner="red"]::after { background: #b33541; }
+.duel-cell[aria-disabled="true"] { cursor: default; }
+.duel-cell:focus-visible { outline: none; transform: scale(0.82); }
+.duel-panel { display: grid; gap: 0.8rem; padding-top: 0; }
+.duel-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; margin: 0 0 0.6rem; }
+.duel-stats dt { font-size: 0.875rem; color: var(--muted); }
+.duel-stats dd { font-size: 1.6rem; margin: 0; font-variant-numeric: tabular-nums; }
+.duel-button, .duel-speed select { font: inherit; font-size: 0.9rem; min-height: 44px; border: 1px solid #a5a9b2; border-radius: 3px; padding: 0.65rem 0.8rem; background: transparent; color: var(--ink); }
+.duel-button { cursor: pointer; }
+.duel-button.primary { background: var(--blue); color: white; border-color: var(--blue); }
+.duel-button:disabled { opacity: 0.5; cursor: default; }
+.duel-button:not(:disabled):hover { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); }
+.duel-button:focus-visible, .duel-speed select:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.duel-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.duel-speed { display: grid; gap: 0.4rem; font-size: 0.875rem; }
+.duel-speed select { width: 100%; }
+.duel-help { color: var(--muted); font-size: 0.875rem; margin-top: 0.8rem; }
+.duel-status { min-height: 3.5rem; margin-block: 1.25rem; font-size: 0.9rem; }
+.duel-result { margin-top: 1.25rem; padding: 1.25rem; border-left: 3px solid var(--blue); background: #e9eefc; font-size: 1rem; }
+.duel-rules { border-top: 1px solid var(--line); padding-block: 2rem 4rem; }
+.duel-rules h2 { font-size: 1.4rem; }
+.duel-rules ol { padding-left: 1.5rem; max-width: 48rem; }
+.duel-rules li + li { margin-top: 0.5rem; }
+.duel-rules > p { color: var(--muted); max-width: 48rem; }
+@media (max-width: 800px) {
+  .duel-workspace { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .duel-panel { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duel *, .duel *::after { animation: none !important; transition: none !important; }
+}
+
+/* Terrain and ownership remain distinguishable without color. */
+.duel-placement-hint { margin-bottom: 0.75rem; font-size: 1rem; }
+.duel:not([data-phase="setup"]) .duel-placement-hint { display: none; }
+.duel-board-heading { flex-wrap: wrap; }
+.blocked-mark { display: inline-block; width: 12px; height: 12px; background: repeating-linear-gradient(45deg, #343b49 0 3px, #687180 3px 5px); }
+.duel-grid .duel-cell[data-owner="blue"] { background: #c6d3ff; }
+.duel-grid .duel-cell[data-owner="red"] { background: #f4cbd0; }
+.duel-grid .duel-cell[data-owner="blocked"] { background: repeating-linear-gradient(135deg, #343b49 0 5px, #606a79 5px 8px); }
+.duel-cell[data-change="claimed"][data-beat="0"] { animation: land-even 600ms ease-out; }
+.duel-cell[data-change="claimed"][data-beat="1"] { animation: land-odd 600ms ease-out; }
+.duel-cell[data-change="captured"][data-beat="0"] { animation: capture-even 750ms ease-out; }
+.duel-cell[data-change="captured"][data-beat="1"] { animation: capture-odd 750ms ease-out; }
+@keyframes land-even { from { box-shadow: inset 0 0 0 3px #20232b; } to { box-shadow: inset 0 0 0 0 transparent; } }
+@keyframes land-odd { from { box-shadow: inset 0 0 0 3px #20232b; } to { box-shadow: inset 0 0 0 0 transparent; } }
+@keyframes capture-even { from { box-shadow: inset 0 0 0 5px #20232b; } to { box-shadow: inset 0 0 0 0 transparent; } }
+@keyframes capture-odd { from { box-shadow: inset 0 0 0 5px #20232b; } to { box-shadow: inset 0 0 0 0 transparent; } }
+.territory-summary h2 { font-size: 1.15rem; }
+.territory-bar { display: flex; height: 14px; overflow: hidden; border: 1px solid #969ba5; border-radius: 3px; margin-block: 0.85rem 1rem; }
+.territory-bar [data-bar-blue] { background: var(--blue); }
+.territory-bar [data-bar-red] { background: #b33541; }
+.territory-bar [data-bar-neutral] { background: #edf0f5; }
+.territory-stats { display: grid; gap: 0.45rem; margin: 0; }
+.territory-stats > div, .territory-stats dt, .territory-stats dd { display: flex; align-items: center; gap: 0.6rem; }
+.territory-stats > div { justify-content: space-between; }
+.territory-stats dd { margin: 0; font-variant-numeric: tabular-nums; }
+.territory-stats dd span { min-width: 3.5rem; text-align: right; color: var(--muted); font-size: 0.875rem; }
+.territory-summary { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+/* Keep the result announcement available without repeating its visible card. */
+.duel[data-phase="finished"] .duel-status { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.duel-options { margin: 0; padding: 0 0 1rem; border: 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.duel-options legend { font-size: 1.15rem; margin-bottom: 0.5rem; }
+.duel-options label { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; cursor: pointer; }
+.duel-options input { width: 18px; height: 18px; accent-color: var(--blue); }
+.duel-options input:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.duel-options:disabled label { color: var(--muted); cursor: default; }
+.duel[data-wrap="true"] .duel-grid { border: 2px dashed var(--blue); }
+
+.duel-workspace > section { min-width: 0; }
+.duel-options .duel-size { display: grid; gap: 0.4rem; margin-bottom: 0.5rem; }
+.duel-size select { min-width: 0; width: 100%; min-height: 44px; font: inherit; font-size: 0.9rem; padding: 0.65rem 0.8rem; border: 1px solid #a5a9b2; border-radius: 3px; background: transparent; color: var(--ink); }
+.duel-size select:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }

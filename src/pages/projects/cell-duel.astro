@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/urls';
+import '../../styles/cell-duel.css';
+---
+<BaseLayout title="Cell Duel — Gabriel" description="Place three starting cells anywhere empty, choose obstacles or wraparound edges, and capture more territory than your rival on a hexagonal board in this single-player strategy puzzle.">
+  <header class="page-heading duel-heading">
+    <a class="back-link" href={withBase('#projects')}>Projects</a>
+    <h1>Cell Duel<span class="accent">.</span></h1>
+    <p class="page-intro">Choose your ground. Watch the borders move. Take more land.</p>
+  </header>
+  <noscript><p class="empty-state">Enable JavaScript to play Cell Duel. The game runs entirely in your browser.</p></noscript>
+  <div class="duel" data-duel hidden>
+    <div class="duel-workspace">
+      <section aria-label="Playing board">
+        <p class="duel-placement-hint">Place 3 starting cells anywhere empty.</p>
+        <div class="duel-board-heading">
+          <p data-phase>Choose your starting positions</p>
+          <div class="duel-legend"><span><i class="blue-mark" aria-hidden="true"></i>You</span><span><i class="red-mark" aria-hidden="true"></i>Red</span><span><i class="blocked-mark" aria-hidden="true"></i>Rock</span></div>
+        </div>
+        <div class="duel-grid" role="grid" aria-label="Cell Duel hexagonal board, 12 staggered rows of 12 cells" aria-describedby="duel-grid-help duel-topology" data-grid></div>
+        <p id="duel-grid-help" class="duel-help">Tap any empty hexagon to place a blue cell; tap it again to remove it. Use arrow keys to move and Enter or Space to place. Hatched hexagons are impassable.</p>
+        <p id="duel-topology" class="duel-help" data-topology></p>
+        <p class="duel-result" data-result hidden></p>
+      </section>
+      <aside class="duel-panel" aria-label="Round controls">
+        <fieldset class="duel-options" data-options>
+          <legend>Map options</legend>
+          <label class="duel-size">Map size<select data-size><option value="12">Standard · 12 × 12</option><option value="18">Large · 18 × 18</option><option value="24">Extra large · 24 × 24</option></select></label>
+          <label><input type="checkbox" data-obstacles checked /> Obstacles</label>
+          <label><input type="checkbox" data-wrap /> Wrap edges (torus)</label>
+          <p class="duel-help">Changing an option creates a new map and clears your placement. Use Retry to unlock options after starting.</p>
+        </fieldset>
+        <div class="territory-summary">
+          <h2>Territory</h2>
+          <div class="territory-bar" role="img" aria-label="Territory totals" data-territory-bar><span data-bar-blue></span><span data-bar-neutral></span><span data-bar-red></span></div>
+          <dl class="territory-stats">
+            <div><dt><i class="blue-mark" aria-hidden="true"></i>Blue</dt><dd><strong data-blue>0</strong><span data-blue-percent>0%</span></dd></div>
+            <div><dt><i class="red-mark" aria-hidden="true"></i>Red</dt><dd><strong data-red>8</strong><span data-red-percent>6.7%</span></dd></div>
+            <div><dt>Neutral</dt><dd><strong data-neutral>112</strong><span data-neutral-percent>93.3%</span></dd></div>
+          </dl>
+          <p class="duel-help"><span data-playable>120</span> playable hexagons. Most land wins.</p>
+        </div>
+        <dl class="duel-stats">
+          <div><dt>Left to place</dt><dd data-remaining>3</dd></div>
+          <div><dt>Generation</dt><dd data-generation>0 / 40</dd></div>
+        </dl>
+        <button class="duel-button primary" data-start disabled>Start</button>
+        <div class="duel-actions"><button class="duel-button" data-pause disabled>Pause</button><button class="duel-button" data-step disabled>Step</button></div>
+        <label class="duel-speed">Speed<select data-speed><option value="1">1× · one step every 1.5 seconds</option><option value="2">2× · one step every 0.75 seconds</option><option value="4">4× · one step every 0.375 seconds</option></select></label>
+        <button class="duel-button" data-clear disabled>Clear placement</button>
+        <button class="duel-button" data-retry disabled>Retry</button>
+        <button class="duel-button" data-new>New map</button>
+        <p class="duel-help">Retry restores your placement on this map. New map changes the terrain and opponent and clears your starting cells.</p>
+      </aside>
+    </div>
+    <p class="duel-status" role="status" aria-live="polite" aria-atomic="true" data-status></p>
+  </div>
+  <section class="duel-rules" aria-labelledby="duel-rules-title">
+    <h2 id="duel-rules-title">Expand. Surround. Capture.</h2>
+    <ol>
+      <li>Place all 3 blue cells anywhere empty, after inspecting the 8 red cells on the right. Once you press Start, the battle runs automatically.</li>
+      <li>Neutral land joins the side with more neighboring territories. One neighbor is enough; equal pressure leaves it neutral.</li>
+      <li>To capture occupied land, at least two enemy neighbors must outnumber its friendly neighbors. Otherwise, it keeps its owner. Territory never dies from isolation or crowding.</li>
+      <li>All hexagons update together, using their six edge-sharing neighbors. Rocks cannot be occupied and do not pass influence. With Wrap edges (torus) enabled, opposite edges connect, following the same six-neighbor pattern across the seams; otherwise, edges do not wrap.</li>
+      <li>Most land wins when borders settle, the board repeats, one side is eliminated, or 40 generations pass. Equal territory is a draw. Rocks do not count toward the score.</li>
+    </ol>
+    <p>Look for narrow passages and room to spread. Pause or Step to inspect a capture. Maps vary in difficulty; Retry lets you experiment against the same opponent.</p>
+  </section>
+</BaseLayout>
+<script>
+  import { initDuel } from '../../lib/cell-duel/editor';
+  const root = document.querySelector<HTMLElement>('[data-duel]');
+  if (root) initDuel(root);
+</script>
