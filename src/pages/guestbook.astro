@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { withBase } from '../lib/urls';
 
-const thread = new URL(withBase('guestbook/'), Astro.site).href;
+// HTML Comment Box keys messages by URL. Keep the original thread when the
+// website moves; the page's canonical URL still follows the current site.
+const thread = 'https://gabriellguimaraes.github.io/guestbook/';
 ---
 
 <BaseLayout title="Guestbook — Gabriel" description="Leave me a message and read notes from other visitors.">

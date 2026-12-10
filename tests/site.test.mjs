@@ -97,7 +97,10 @@ export const analytics = { goatCounterUrl: 'https://gabrijel.goatcounter.com' };
     assert.equal(home('#visitor-counter').attr('data-endpoint'), 'https://gabrijel.goatcounter.com');
     assert.equal(home('#visitor-counter').attr('data-host'), new URL(origin).hostname);
     const guestbook = load(await readFile(path.join(dist, 'guestbook/index.html'), 'utf8'));
-    assert.equal(guestbook('#HCB_comment_box').attr('data-thread'), origin + base + 'guestbook/');
+    // Moving the site must preserve its existing messages without changing its canonical URL.
+    assert.equal(guestbook('#HCB_comment_box').attr('data-thread'), 'https://gabriellguimaraes.github.io/guestbook/');
+    assert.equal(guestbook('#HCB_comment_box').attr('data-host'), new URL(origin).hostname);
+    assert.equal(guestbook('link[rel="canonical"]').attr('href'), origin + base + 'guestbook/');
     assert.equal(guestbook('nav a[aria-current="page"]').text(), 'Guestbook');
     const blog = load(await readFile(path.join(dist, 'blog/index.html'), 'utf8'));
     assert.match(blog('body').text(), /No posts yet/);

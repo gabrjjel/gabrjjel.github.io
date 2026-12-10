@@ -57,8 +57,8 @@ Implementation sequence:
    `/blog/`, `/guestbook/`, `/projects/cell-duel/`, `/projects/pixelator/`, and
    any published post URLs to their corresponding personal-site locations.
 
-The copied guestbook uses its new canonical URL as its thread identifier, so old
-messages are not migrated by copying the files. The GoatCounter account is also
+The guestbook keeps its original thread identifier so existing messages remain
+available on the personal site. The GoatCounter account is also
 copied unchanged; decide how to separate reporting when launching the CV site.
 The professional site remains in planning; publishing this personal repository
 does not replace the original site's content.
@@ -260,8 +260,11 @@ service is blocked, or the request fails. No dashboard credentials are embedded.
 `/guestbook/` embeds HTML Comment Box using the account's supplied public embed
 identifier. Messages are stored by that service, not in this repository. The
 widget loads only on the production hostname so local testing cannot post to
-the live guestbook. Its thread uses the canonical guestbook URL, ignoring query
-parameters and fragments.
+the live guestbook. Its thread stays fixed at
+`https://gabriellguimaraes.github.io/guestbook/` to preserve messages from before
+the move. This is the comment service's identifier, not a redirect: the page's
+canonical URL remains `https://gabrjjel.github.io/guestbook/`. Both addresses
+share the same conversation while the old guestbook is still available.
 
 In your HTML Comment Box dashboard, enable approval before publication and
 manage pending messages there. Creating an account or installing the embed
